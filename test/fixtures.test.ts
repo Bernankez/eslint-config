@@ -1,10 +1,12 @@
 import type { OptionsConfig, TypedFlatConfigItem } from "@antfu/eslint-config";
 import fs from "node:fs/promises";
 import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { execa } from "execa";
 import { glob } from "tinyglobby";
 import { afterAll, beforeAll, it } from "vitest";
 
+const eslintCli = fileURLToPath(new URL("./bin/eslint.js", import.meta.resolve("eslint/package.json")));
 const isWindows = process.platform === "win32";
 const timeout = isWindows ? 300_000 : 60_000;
 
@@ -140,7 +142,7 @@ export default bernankez(
   ...${JSON.stringify(items) ?? []},
 );
 `);
-    await execa("npx", ["eslint", ".", "--fix"], {
+    await execa(process.execPath, [eslintCli, ".", "--fix"], {
       cwd: target,
       stdio: "pipe",
     });
