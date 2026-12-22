@@ -20,6 +20,7 @@ export function mergeOptions(
   const ignores = mergeIgnores(customOptions.ignores, userOptions.ignores ?? []) as (OptionsConfig & Omit<TypedFlatConfigItem, "files">)["ignores"];
   return {
     ...userOptions,
+    antislop: userOptions.antislop ?? customOptions.antislop,
     lessOpinionated: userOptions.lessOpinionated ?? customOptions.lessOpinionated,
     javascript,
     typescript,

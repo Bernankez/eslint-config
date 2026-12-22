@@ -24,13 +24,15 @@ export default bernankez();
 - Brace style: `stroustrup`
 - Curly: `all`
 - HTML self closing: `<div></div>` `<img />` `<MyComponent />`
+- Antislop (Slop and SonarJS) is enabled by default. Use `bernankez({ antislop: false })` to disable it.
+- `antfu/reasonable-newline` is disabled by default. `antfu/consistent-list-newline` stays enabled with `IfStatement: false`.
 
 To see the differences in the default rules, refer to [this file](https://github.com/Bernankez/eslint-config/blob/master/src/index.ts#L18). For detailed configurations, check [antfu's ESLint config](https://github.com/antfu/eslint-config#readme).
 
 When calling `npx @bernankez/eslint-config`, all params are passed through **as-is** to `@antfu/eslint-config`.
 
 > [!IMPORTANT]
-> Requires ESLint v9.5+. For legacy ESLint config, use v0.x.
+> The default configuration requires ESLint 10 because `eslint-plugin-slop` requires `eslint@^10.0.0`.
 
 ## License
 

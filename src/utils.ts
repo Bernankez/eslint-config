@@ -27,8 +27,8 @@ export function isInEditorEnv(): boolean {
   if (isInGitHooksOrStaged()) {
     return false;
   }
-  return !!(false
-    || process.env.VSCODE_PID
+  return !!(
+    process.env.VSCODE_PID
     || process.env.VSCODE_CWD
     || process.env.JETBRAINS_IDE
     || process.env.VIM
@@ -38,8 +38,8 @@ export function isInEditorEnv(): boolean {
 }
 
 export function isInGitHooksOrStaged(): boolean {
-  return !!(false
-    || process.env.GIT_PARAMS
+  return !!(
+    process.env.GIT_PARAMS
     || process.env.VSCODE_GIT_COMMAND
     || process.env.npm_lifecycle_script?.startsWith("lint-staged")
     || process.env.npm_lifecycle_script?.startsWith("nano-starged")

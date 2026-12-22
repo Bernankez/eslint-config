@@ -6,7 +6,7 @@ import type {
 } from "@antfu/eslint-config";
 import type { Linter } from "eslint";
 import type { FlatConfigComposer } from "eslint-flat-config-utils";
-import antfu from "@antfu/eslint-config";
+import antfu, { GLOB_ASTRO_TS, GLOB_MARKDOWN, GLOB_TS, GLOB_VUE } from "@antfu/eslint-config";
 import { mergeOptions } from "./options";
 import { getRequiredPackages } from "./packages";
 import { ensurePackages, isInEditorEnv } from "./utils";
@@ -16,10 +16,9 @@ export interface CreateDefaultOptionsConfig {
 }
 
 // eslint-disable-next-line ts/explicit-function-return-type
-export function createDefaultOptions(config: CreateDefaultOptionsConfig = {}) {
-  // eslint-disable-next-line unused-imports/no-unused-vars
-  const { isInEditor = false } = config;
+export function createDefaultOptions(_config: CreateDefaultOptionsConfig = {}) {
   const defaultOptions = {
+    antislop: true,
     lessOpinionated: true,
     javascript: {
       overrides: {
@@ -121,6 +120,20 @@ export async function bernankez(
   await ensurePackages(getRequiredPackages(mergedOptions));
 
   const composer = antfu({ ...mergedOptions }, ...userConfigs);
+  // Work around antfu/eslint-config#876 until https://github.com/antfu/eslint-config/pull/877 ships.
+  composer.onResolved((configs) => {
+    const universal = configs.find(config => config.name === "antfu/antislop/rules/universal");
+    if (universal?.files) {
+      // Only scan configured files, excluding embedded code already scanned in the host file.
+      delete universal.files;
+      universal.ignores = [
+        `${GLOB_MARKDOWN}/**`,
+        `${GLOB_VUE}/**`,
+        GLOB_ASTRO_TS,
+        `${GLOB_TS}/*.html`,
+      ];
+    }
+  });
   if (isInEditor) {
     composer.disableRulesFix([
       "no-useless-return",
