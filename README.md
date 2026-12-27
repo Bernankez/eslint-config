@@ -23,6 +23,7 @@ export default bernankez();
 - Double quotes, with semi
 - Brace style: `stroustrup`
 - Curly: `all`
+- Wrap nonempty `case` and `default` branches in braces with `unicorn/switch-case-braces`.
 - HTML self closing: `<div></div>` `<img />` `<MyComponent />`
 - Antislop (Slop and SonarJS) is enabled by default. Use `bernankez({ antislop: false })` to disable it.
 - `antfu/reasonable-newline` is disabled by default. `antfu/consistent-list-newline` stays enabled with `IfStatement: false`.

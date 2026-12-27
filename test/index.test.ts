@@ -15,6 +15,30 @@ describe("index", () => {
     expect(createDefaultOptions).toBeDefined();
   });
 
+  it("wraps nonempty switch cases and the default branch", async () => {
+    const eslint = new ESLint({ overrideConfigFile: true, overrideConfig: await bernankez(), fix: true });
+    const [result] = await eslint.lintText(`export function control(type: string): boolean {
+  switch (type) {
+    case "word":
+    case "sentence":
+      return true;
+    default:
+      return false;
+  }
+}
+`, { filePath: "src/control.ts" });
+    expect(result.output).toContain("case \"word\":\n    case \"sentence\": {");
+    expect(result.output).toContain("default: {");
+  });
+
+  it("allows disabling Unicorn or overriding switch case braces", async () => {
+    for (const unicorn of [false, { overrides: { "unicorn/switch-case-braces": "off" as const } }]) {
+      const eslint = new ESLint({ overrideConfigFile: true, overrideConfig: await bernankez({ unicorn }) });
+      const { rules } = await eslint.calculateConfigForFile("src/example.ts");
+      expect(rules["unicorn/switch-case-braces"]?.[0] ?? 0).toBe(0);
+    }
+  });
+
   it("enables antislop and keeps the existing newline defaults", async () => {
     const eslint = new ESLint({ overrideConfigFile: true, overrideConfig: await bernankez() });
     const { rules } = await eslint.calculateConfigForFile("src/example.ts");

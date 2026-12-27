@@ -12,6 +12,7 @@ export function mergeOptions(
   userOptions: OptionsConfig & Omit<TypedFlatConfigItem, "files">,
 ): OptionsConfig & Omit<TypedFlatConfigItem, "files"> {
   const javascript = defu({}, userOptions.javascript ?? {}, customOptions.javascript);
+  const unicorn = mergeSubOptions(customOptions.unicorn, userOptions.unicorn ?? true);
   const typescript = mergeSubOptions(customOptions.typescript, userOptions.typescript, ["typescript", "@typescript/native-preview"]);
   const vue = mergeSubOptions(customOptions.vue, userOptions.vue, VuePackages);
   // Enable stylistic rules by default
@@ -23,6 +24,7 @@ export function mergeOptions(
     antislop: userOptions.antislop ?? customOptions.antislop,
     lessOpinionated: userOptions.lessOpinionated ?? customOptions.lessOpinionated,
     javascript,
+    unicorn,
     typescript,
     vue,
     stylistic,
@@ -37,10 +39,12 @@ export function mergeSubOptions<T extends object, Custom extends T>(
   detectKeys?: string[],
 ): T | boolean | undefined {
   switch (userOptions) {
-    case true:
+    case true: {
       return customOptions;
-    case false:
+    }
+    case false: {
       return userOptions;
+    }
     case undefined: {
       if (detectKeys?.some(i => isPackageExists(i))) {
         return customOptions;

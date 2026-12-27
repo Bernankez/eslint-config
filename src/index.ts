@@ -42,6 +42,11 @@ export function createDefaultOptions(_config: CreateDefaultOptionsConfig = {}) {
         ],
       },
     },
+    unicorn: {
+      overrides: {
+        "unicorn/switch-case-braces": "error",
+      },
+    },
     typescript: {
       overrides: {
         "ts/no-unused-vars": [
